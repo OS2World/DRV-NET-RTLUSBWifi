@@ -50,6 +50,18 @@ and a lost-gain problem near the access point.
 runs on ArcaMiix. `TXQRE` (a CPU re-entered the transmit lock): 1-3 per run. Both CPUs and more (APIC ids 0-3) were seen
 running the transmit and receive paths.
 
+## 0.1.5a2 alpha (2026-12-16): what has been run
+
+* Merged from Paul Smedley's fork: HT40 receive on 5 GHz (`R21_HT40`), TransmitChain without the transmit-slot wait (`R21_TX_WAIT 0`),
+  control frames and most TX reports kept off the USB receive path (`R21_CTLMAP_LINKED`, `R21_RPT_MASK`), and the `AP HTCAP=` read-out.
+  The results come from his tests (and David McKenna's): uploads 0.68 -> 1.00 MB/s with no slot wait; about a third fewer USB receive
+  transfers per downloaded frame with the filter; with HT40 and no slot wait a 5 GHz download of 3.73 MB/s where Windows with the same
+  dongle, router and server reached 4.8 MB/s.
+* Here: both drivers build with `build.cmd` (RTL8821AU: only unused-symbol warnings). The RTL8821AU data segment is 0xFE54 of 64 KB:
+  **428 bytes free** (498 in 0.1.5a1), so there is no room left for more features in this 16-bit driver.
+* **Not run here:** nothing in this release has been loaded on a machine by the maintainers since the merge. The 0.1.5a1 results below
+  do not cover HT40, the changed transmit path or the receive filter. Reports with the read-out (`copy \DEV\WRND32$ file`) are welcome.
+
 ## 0.1.5a1 alpha (2026-11-22): what has been run
 
 * Merged from Paul Smedley's fork (pull request #5 and the ones before it): HT20 / WMM client, Block Ack receive with a reorder buffer,

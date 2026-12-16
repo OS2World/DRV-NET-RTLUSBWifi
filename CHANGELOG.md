@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.5a2 (2026-12-16)
+
+Merges four more of Paul Smedley's changes (psmedley/DRV-NET-RTLUSBWifi): HT40 receive on 5 GHz, TransmitChain without the slot wait, fewer USB receive transfers once joined, and a read-out of the access point's channel widths. They are RTL8821AU only; the RTL88EU driver is unchanged apart from the version number. Not merged: his USB receive aggregation (#11) and the test builds on his other branches.
 
 ### RTL8821AU
 * HT40 receive on 5 GHz (`R21_HT40`, on; 0 = 20 MHz as before). When the access point's HT operation element has a
